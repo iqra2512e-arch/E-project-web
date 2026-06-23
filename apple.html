@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Apple Collection - CELLINFO.com</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+    <style>
+        /* ── RESET & BASE ── */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #f8fafc;
+            color: #1e293b;
+        }
+
+        /* ── NAVBAR (from index) ── */
+        .navbar {
+            background: #0f172a !important;
+            padding: 15px 0;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            color: #fff !important;
+            font-size: 28px;
+            font-weight: 700;
+        }
+        .navbar-brand:hover {
+            color: #38bdf8 !important;
+        }
+
+        .nav-link {
+            color: #fff !important;
+            margin-left: 15px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+        .nav-link:hover {
+            color: #38bdf8 !important;
+        }
+
+        .icon-btn {
+            color: #fff;
+            margin-left: 15px;
+            font-size: 20px;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+        .icon-btn:hover {
+            color: #38bdf8;
+        }
+
+        /* ── HERO (from index) ── */
+        .hero {
+            padding: 150px 0 100px;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: #fff;
+        }
+        .hero h1 {
+            font-size: 60px;
+            font-weight: 800;
+        }
+        .hero h1 span {
+            color: #38bdf8;
+        }
+        .hero p {
+            margin: 20px 0;
+            font-size: 18px;
+            color: #cbd5e1;
+        }
+
+        .btn-main {
+            background: #2563eb;
+            color: #fff;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .btn-main:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-outline-custom {
+            border: 2px solid #38bdf8;
+            color: #38bdf8;
+            background: transparent;
+            padding: 12px 30px;
+            border-radius: 10px;
+            margin-left: 10px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .btn-outline-custom:hover {
+            background: #38bdf8;
+            color: #fff;
+        }
+
+        .hero img {
+            width: 100%;
+            max-width: 450px;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+            100% {
+                transform: translateY(0);
+            }
+        }
+
+        .stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 40px;
+        }
+        .stats h2 {
+            color: #38bdf8;
+            font-weight: 700;
+        }
+        .stats p {
+            color: #cbd5e1;
+        }
+
+        /* ── SECTION TITLE ── */
+        .section-title h2 {
+            font-size: 40px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+        .section-title p {
+            color: #64748b;
+        }
+
+        /* ── SEARCH BAR ── */
+        .search-box {
+            margin: 40px 0 50px;
+        }
+        .search-box input {
+            height: 60px;
+            border-radius: 40px;
+            border: none;
+            padding-left: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        /* ── PRODUCT CARDS ── */
+        .phone-card .card {
+            transition: 0.3s;
+            border-radius: 20px;
+            overflow: hidden;
+            background: #fff;
+            border: none;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+        }
+        .phone-card .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+        }
+        .phone-card .card-img-top {
+            height: 200px;
+            object-fit: contain;
+            background: #f1f5f9;
+            padding: 10px;
+        }
+        .phone-card .badge {
+            font-size: 14px;
+            padding: 6px 14px;
+            border-radius: 30px;
+            z-index: 2;
+        }
+        .phone-card .card-body {
+            background: #fff;
+            padding: 20px;
+        }
+        .phone-card .card-title {
+            font-weight: 700;
+            color: #0f172a;
+        }
+        .phone-card .card-text {
+            color: #64748b;
+            font-size: 14px;
+        }
+        .phone-card .btn-detail {
+            background: #2563eb;
+            color: #fff;
+            border: none;
+            padding: 10px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: 0.3s;
+            width: 100%;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+        .phone-card .btn-detail:hover {
+            background: #1d4ed8;
+            transform: scale(1.02);
+        }
+
+        /* ── FOOTER (from index) ── */
+        .footer {
+            background: #0f172a;
+            color: #fff;
+            padding: 70px 0 20px;
+            margin-top: 80px;
+        }
+        .footer p {
+            color: #cbd5e1;
+        }
+        .footer h3,
+        .footer h5 {
+            color: #fff;
+        }
+        .footer-menu {
+            list-style: none;
+            padding: 0;
+        }
+        .footer-menu li {
+            margin-bottom: 10px;
+        }
+        .footer-menu a {
+            color: #cbd5e1;
+            text-decoration: none;
+        }
+        .footer-menu a:hover {
+            color: #38bdf8;
+        }
+        .social-icons a {
+            color: #fff;
+            margin-right: 15px;
+            font-size: 22px;
+            transition: 0.3s;
+        }
+        .social-icons a:hover {
+            color: #38bdf8;
+        }
+        .footer hr {
+            border-color: #334155;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 768px) {
+            .hero {
+                text-align: center;
+                padding: 120px 0 60px;
+            }
+            .hero h1 {
+                font-size: 40px;
+            }
+            .stats {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+            .hero img {
+                margin-top: 40px;
+            }
+            .btn-outline-custom {
+                margin-left: 0;
+                margin-top: 10px;
+            }
+            .section-title h2 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ════════════════════════════════════════ -->
+    <!-- NAVBAR  (from index.html)              -->
+    <!-- ════════════════════════════════════════ -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="./index.html">CELLINFO.com</a>
+
+            <button class="navbar-toggler bg-light" type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbar">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+                <li class="nav-item">
+                    <a class="nav-link" href="./index.html">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="./index.html#categories">Categories</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="./index.html#video">Videos</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Compare</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Contact</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="icon-btn"><i class="bi bi-search"></i></a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="icon-btn"><i class="bi bi-person-fill"></i></a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- ════════════════════════════════════════ -->
+<!-- HERO  (from index.html)                -->
+<!-- ════════════════════════════════════════ -->
+<section class="hero">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1>
+                    Explore The Best
+                    <span>Apple</span> iPhones
+                </h1>
+                <p>
+                    Discover the latest Apple iPhones with premium design, powerful A-series chips,
+                    and the best iOS experience. Compare features and choose your perfect device.
+                </p>
+                <button class="btn btn-main" onclick="document.getElementById('collection').scrollIntoView({behavior:'smooth'})">
+                    View Collection
+                </button>
+                <button class="btn btn-outline-custom" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">
+                    Why Apple?
+                </button>
+
+                <div class="stats">
+                    <div>
+                        <h2>40+</h2>
+                        <p>iPhone Models</p>
+                    </div>
+                    <div>
+                        <h2>8+</h2>
+                        <p>Series</p>
+                    </div>
+                    <div>
+                        <h2>24/7</h2>
+                        <p>Support</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6 text-center">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQmn_8aLG-ifzG3JyyeKscdzPPPSZKSwXKvUMyEJxo38Q&s=10"
+                alt="iPhone" />
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ════════════════════════════════════════ -->
+<!-- SEARCH + PRODUCT CARDS                  -->
+<!-- ════════════════════════════════════════ -->
+<section class="container" id="collection">
+    <div class="search-box">
+        <input
+        type="text"
+        class="form-control"
+        id="searchInput"
+        placeholder="🔍 Search iPhones..."
+        />
+    </div>
+
+    <div class="section-title text-center mb-4">
+        <h2>Our Apple Collection</h2>
+        <p>Click any phone to view detailed specifications</p>
+    </div>
+
+    <div class="row g-4" id="phoneContainer">
+        <!-- Cards will be injected by JavaScript -->
+    </div>
+</section>
+
+<!-- ════════════════════════════════════════ -->
+<!-- FEATURES  (Why Apple?)                  -->
+<!-- ════════════════════════════════════════ -->
+<section class="container py-5" id="features">
+    <h2 class="text-center fw-bold mb-5" style="font-size:40px;color:#0f172a;">
+        Why Choose Apple?
+    </h2>
+
+    <div class="row text-center g-4">
+        <div class="col-md-4">
+            <div class="p-4 bg-white rounded-4 shadow-sm h-100">
+                <i class="bi bi-apple fs-1 text-primary"></i>
+                <h4 class="mt-3 fw-bold">Premium Build</h4>
+                <p class="text-secondary">Sleek design with aerospace-grade materials and ceramic shield.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="p-4 bg-white rounded-4 shadow-sm h-100">
+                <i class="bi bi-chip fs-1 text-primary"></i>
+                <h4 class="mt-3 fw-bold">A‑Series Power</h4>
+                <p class="text-secondary">Industry-leading performance and energy efficiency.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="p-4 bg-white rounded-4 shadow-sm h-100">
+                <i class="bi bi-cloud-check fs-1 text-primary"></i>
+                <h4 class="mt-3 fw-bold">iOS Ecosystem</h4>
+                <p class="text-secondary">Seamless integration with Mac, iPad, and Apple services.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ════════════════════════════════════════ -->
+<!-- FOOTER  (from index.html)               -->
+<!-- ════════════════════════════════════════ -->
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4 mb-4">
+                <h3>CELLINFO.com</h3>
+                <p>
+                    Pakistan's trusted smartphone information platform.
+                    Explore, compare and choose better smartphones.
+                </p>
+            </div>
+
+            <div class="col-lg-2 col-md-4 mb-4">
+                <h5>Quick Links</h5>
+                <ul class="footer-menu">
+                    <li><a href="./index.html">Home</a></li>
+                    <li><a href="./index.html#categories">Categories</a></li>
+                    <li><a href="./index.html#video">Videos</a></li>
+                    <li><a href="#">Compare</a></li>
+                </ul>
+            </div>
+
+            <div class="col-lg-3 col-md-4 mb-4">
+                <h5>Top Brands</h5>
+                <ul class="footer-menu">
+                    <li><a href="./samsung.html">Samsung</a></li>
+                    <li><a href="./apple.html">Apple</a></li>
+                    <li><a href="#">Xiaomi</a></li>
+                    <li><a href="#">Vivo</a></li>
+                </ul>
+            </div>
+
+            <div class="col-lg-3 col-md-4 mb-4">
+                <h5>Follow Us</h5>
+                <div class="social-icons">
+                    <a href="#"><i class="bi bi-facebook"></i></a>
+                    <a href="#"><i class="bi bi-instagram"></i></a>
+                    <a href="#"><i class="bi bi-twitter-x"></i></a>
+                    <a href="#"><i class="bi bi-youtube"></i></a>
+                </div>
+                <p class="mt-3">support@cellinfo.com</p>
+            </div>
+        </div>
+
+        <hr />
+        <div class="text-center">
+            © 2026 CELLINFO.com | All Rights Reserved.
+        </div>
+    </div>
+</footer>
+
+<!-- ════════════════════════════════════════ -->
+<!-- BOOTSTRAP JS                            -->
+<!-- ════════════════════════════════════════ -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+<!-- ════════════════════════════════════════ -->
+<!-- PRODUCT DATA & DYNAMIC CARDS            -->
+<!-- ════════════════════════════════════════ -->
+<script>
+    // ─── PRODUCT DATABASE ──────────────────────────────
+    const products = [{
+        id: 1,
+        name: 'iPhone 15 Pro Max',
+        price: 'Rs. 289,999',
+        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQMXTj96dkt7yCKNvyTVKZcaojrBaavF-xzvzhiPTSlfw&s=10',
+        description: 'The ultimate iPhone with titanium body, 48MP camera, and A17 Pro chip.',
+        specs: {
+            display: '6.7" Super Retina XDR 120Hz',
+            camera: '48MP + 12MP + 12MP',
+            battery: '4441mAh',
+            processor: 'Apple A17 Pro',
+            storage: '256GB',
+            ram: '8GB'
+        }
+    }, {
+        id: 2,
+        name: 'iPhone 15 Pro',
+        price: 'Rs. 239,999',
+        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRvfjlqy9XVRN6_TshO_w23K8yIUwaR0dvy8HdKDaZl2w&s=10',
+        description: 'Premium titanium design with 48MP camera and A17 Pro performance.',
+        specs: {
+            display: '6.1" Super Retina XDR 120Hz',
+            camera: '48MP + 12MP + 12MP',
+            battery: '3274mAh',
+            processor: 'Apple A17 Pro',
+            storage: '256GB',
+            ram: '8GB'
+        }
+    }, {
+        id: 3,
+        name: 'iPhone 15 Plus',
+        price: 'Rs. 174,999',
+        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGFf8X2loT_-6n7eznKlg5ersUUEBjPLaKiib2zWbwmA&s=10',
+        description: 'Large 6.7" display with 48MP camera and A16 Bionic chip.',
+        specs: {
+            display: '6.7" Super Retina XDR',
+            camera: '48MP + 12MP',
+            battery: '4383mAh',
+            processor: 'Apple A16 Bionic',
+            storage: '128GB',
+            ram: '6GB'
+        }
+    }, {
+        id: 4,
+        name: 'iPhone 15',
+        price: 'Rs. 149,999',
+        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRou93SSQap8r6p4cXdtxI470AFzci8JRWLt6Joxmn5wg&s=10',
+        description: 'All-new design with Dynamic Island and 48MP camera.',
+        specs: {
+            display: '6.1" Super Retina XDR',
+            camera: '48MP + 12MP',
+            battery: '3349mAh',
+            processor: 'Apple A16 Bionic',
+            storage: '128GB',
+            ram: '6GB'
+        }
+    }, {
+        id: 5,
+        name: 'iPhone 14 Pro Max',
+        price: 'Rs. 219,999',
+        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSnHzb7EdCMfZht9eXSnezBVDzOjlRDTmzJWDcg7xyvug&s=10',
+        description: 'Dynamic Island, 48MP camera, and A16 Bionic chip.',
+        specs: {
+            display: '6.7" Super Retina XDR 120Hz',
+            camera: '48MP + 12MP + 12MP',
+            battery: '4323mAh',
+            processor: 'Apple A16 Bionic',
+            storage: '256GB',
+            ram: '6GB'
+        }
+    }, {
+        id: 6,
+        name: 'iPhone 14 Pro',
+        price: 'Rs. 189,999',
+        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0Lwhq-JBqtFhbmFUiT7rUpW_F3IJilAVpKjkZn4KAWw&s=10',
+        description: 'Dynamic Island, 48MP camera, and always-on display.',
+        specs: {
+            display: '6.1" Super Retina XDR 120Hz',
+            camera: '48MP + 12MP + 12MP',
+            battery: '3200mAh',
+            processor: 'Apple A16 Bionic',
+            storage: '128GB',
+            ram: '6GB'
+        }
+    }, {
+        id: 7,
+        name: 'iPhone 14 Plus',
+        price: 'Rs. 139,999',
+        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLhIyC0R-U5YDGnSxeZhSlVn_-axMdyuD0J5G2WWv5Ww&s=10',
+        description: 'Large 6.7" display with excellent battery life and A15 Bionic.',
+        specs: {
+            display: '6.7" Super Retina XDR',
+            camera: '12MP + 12MP',
+            battery: '4325mAh',
+            processor: 'Apple A15 Bionic',
+            storage: '128GB',
+            ram: '6GB'
+        }
+    }, {
+        id: 8,
+        name: 'iPhone 14',
+        price: 'Rs. 119,999',
+        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQJh1MnPJxyVKsem5GTVoiIn03POewGVEi7OU76IKkrQ&s=10',
+        description: 'Powerful A15 chip and improved camera system.',
+        specs: {
+            display: '6.1" Super Retina XDR',
+            camera: '12MP + 12MP',
+            battery: '3279mAh',
+            processor: 'Apple A15 Bionic',
+            storage: '128GB',
+            ram: '6GB'
+        }
+    }, {
+        id: 9,
+        name: 'iPhone 13 Pro Max',
+        price: 'Rs. 199,999',
+        image: 'https://khareedomobile.pk/wp-content/uploads/2025/08/13-pro.jpg',
+        description: 'ProMotion display, 3x telephoto, and A15 Bionic.',
+        specs: {
+            display: '6.7" Super Retina XDR 120Hz',
+            camera: '12MP + 12MP + 12MP',
+            battery: '4352mAh',
+            processor: 'Apple A15 Bionic',
+            storage: '256GB',
+            ram: '6GB'
+        }
+    }, {
+        id: 10,
+        name: 'iPhone 13 Pro',
+        price: 'Rs. 169,999',
+        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBpaZGErVUGE3FA9XWw8XUm8pAp2CahbuKbFnzRu1AAQ&s=10',
+        description: 'ProMotion and 3x telephoto in a compact design.',
+        specs: {
+            display: '6.1" Super Retina XDR 120Hz',
+            camera: '12MP + 12MP + 12MP',
+            battery: '3095mAh',
+            processor: 'Apple A15 Bionic',
+            storage: '128GB',
+            ram: '6GB'
+        }
+    }, {
+        id: 11,
+        name: 'iPhone 13',
+        price: 'Rs. 99,999',
+        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSy0g48c1fYThZCm5Ou2zUYL7URXKCXXDvTvvjUP5odKA&s=10',
+        description: 'A15 chip, improved camera, and great battery life.',
+        specs: {
+            display: '6.1" Super Retina XDR',
+            camera: '12MP + 12MP',
+            battery: '3227mAh',
+            processor: 'Apple A15 Bionic',
+            storage: '128GB',
+            ram: '4GB'
+        }
+    }, {
+        id: 12,
+        name: 'iPhone 13 mini',
+        price: 'Rs. 89,999',
+        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_nhOKQBrKDicmeA_C8wIK-3A9Ch5o5cP7J6yNve4fYw&s=10',
+        description: 'Compact flagship with A15 Bionic and dual cameras.',
+        specs: {
+            display: '5.4" Super Retina XDR',
+            camera: '12MP + 12MP',
+            battery: '2438mAh',
+            processor: 'Apple A15 Bionic',
+            storage: '128GB',
+            ram: '4GB'
+        }
+    }, {
+        id: 13,
+        name: 'iPhone SE (3rd Gen)',
+        price: 'Rs. 74,999',
+        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTEuI_siMdsbHEd2ksyeCWLbfOlbfSx1UdDmL6qiDg8QA&s=10',
+        description: 'Powerful A15 chip in a classic design with Touch ID.',
+        specs: {
+            display: '4.7" Retina HD',
+            camera: '12MP',
+            battery: '2018mAh',
+            processor: 'Apple A15 Bionic',
+            storage: '64GB',
+            ram: '4GB'
+        }
+    }, {
+        id: 14,
+        name: 'iPhone 12 Pro Max',
+        price: 'Rs. 159,999',
+        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTAtb71hsEQa_bTLGH6xu1SymEJWcsloxJls0vQtXrLDw&s',
+        description: '6.7" OLED, A14 chip, and 3x telephoto.',
+        specs: {
+            display: '6.7" Super Retina XDR',
+            camera: '12MP + 12MP + 12MP',
+            battery: '3687mAh',
+            processor: 'Apple A14 Bionic',
+            storage: '128GB',
+            ram: '6GB'
+        }
+    }, {
+        id: 15,
+        name: 'iPhone 12',
+        price: 'Rs. 89,999',
+        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0ops7GqI7UTEmZKtS50GGXWsGGIWKNNzlUEMOyEnGJQ&s=10',
+        description: 'A14 chip, 5G, and OLED display.',
+        specs: {
+            display: '6.1" Super Retina XDR',
+            camera: '12MP + 12MP',
+            battery: '2815mAh',
+            processor: 'Apple A14 Bionic',
+            storage: '64GB',
+            ram: '4GB'
+        }
+    }, {
+        id: 16,
+        name: 'iPhone 11',
+        price: 'Rs. 69,999',
+        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgc93ZmN829myOAiM2rD6rVXjyk3L31CSxRShMvS_WhA&s=10',
+        description: 'Reliable A13 chip, dual cameras, and great value.',
+        specs: {
+            display: '6.1" Liquid Retina HD',
+            camera: '12MP + 12MP',
+            battery: '3110mAh',
+            processor: 'Apple A13 Bionic',
+            storage: '64GB',
+            ram: '4GB'
+        }
+    }];
+
+    // ─── RENDER CARDS ──────────────────────────────────
+    const container = document.getElementById('phoneContainer');
+
+    products.forEach(p => {
+        const col = document.createElement('div');
+        col.className = 'col-lg-3 col-md-6 phone-card';
+
+        // choose badge colour based on price
+        let badgeClass = 'bg-primary';
+        const priceNum = parseInt(p.price.replace(/[^0-9]/g, ''));
+        if (priceNum < 80000) badgeClass = 'bg-success';
+        else if (priceNum > 200000) badgeClass = 'bg-danger';
+        else if (priceNum > 120000) badgeClass = 'bg-warning text-dark';
+
+        col.innerHTML = `
+              <div class="card h-100">
+                <span class="badge ${badgeClass} position-absolute m-2">${p.price}</span>
+                <img src="${p.image}" class="card-img-top" alt="${p.name}">
+                <div class="card-body d-flex flex-column">
+                  <h5 class="card-title">${p.name}</h5>
+                  <p class="card-text flex-grow-1">${p.specs.display} · ${p.specs.battery}</p>
+                  <a href="product-detail.html?id=${p.id}" class="btn-detail mt-2">
+                    View Details <i class="bi bi-arrow-right"></i>
+                  </a>
+                </div>
+              </div>
+            `;
+        container.appendChild(col);
+    });
+
+    // ─── SEARCH FILTER ──────────────────────────────────
+    document.getElementById('searchInput').addEventListener('keyup', function() {
+        const filter = this.value.toLowerCase();
+        document.querySelectorAll('.phone-card').forEach(card => {
+            const title = card.querySelector('.card-title').textContent.toLowerCase();
+            card.style.display = title.includes(filter) ? 'block' : 'none';
+        });
+    });
+</script>
+
+</body>
+</html>

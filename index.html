@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="keywords" content="cellinfo, Cellinfo, CELLINFO, mobile, Mobile, MOBILE, PHONE, phone, Phone
+iphone, iPhone, IPHONE, techno, Techno, TECHNO, techno phone, Techno Phone, Techno phone, TECHNO PHONE,  
+REDMI, redmi, Redmi, redmi phone, redmi Phone, Redmi Phone, REDMI PHONE, gaming phone, Gaming Phone,
+GAMING PHONE, Gaming phone, nokia phone, nokia Phone, Nokia Phone, Nokia phone, NOKIA PHONE, NOKIA, nokia, 
+Nokia, FAST CHARGING PHONE, fast charging phone, Fast Charging Phone, Fast charging phone, SAMSUNG, samsung, 
+Samsung ">
+<title>CELLINFO.com</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f8fafc;
+    color:#1e293b;
+}
+
+/* NAVBAR */
+
+.navbar{
+    background:#0f172a;
+    padding:15px 0;
+    box-shadow:0 2px 15px rgba(0,0,0,0.1);
+}
+
+.navbar-brand{
+    color:#fff;
+    font-size:28px;
+    font-weight:700;
+}
+
+.navbar-brand:hover{
+    color:#38bdf8;
+}
+
+.nav-link{
+    color:#fff;
+    margin-left:15px;
+    font-weight:500;
+    transition:.3s;
+}
+
+.nav-link:hover{
+    color:#38bdf8;
+}
+
+.icon-btn{
+    color:#fff;
+    margin-left:15px;
+    font-size:20px;
+    transition:.3s;
+}
+
+.icon-btn:hover{
+    color:#38bdf8;
+}
+
+/* HERO */
+
+.hero{
+    padding:150px 0 100px;
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+    color:#fff;
+}
+
+.hero h1{
+    font-size:60px;
+    font-weight:800;
+}
+
+.hero h1 span{
+    color:#38bdf8;
+}
+
+.hero p{
+    margin:20px 0;
+    font-size:18px;
+    color:#cbd5e1;
+}
+
+.btn-main{
+    background:#2563eb;
+    color:#fff;
+    border:none;
+    padding:12px 30px;
+    border-radius:10px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.btn-main:hover{
+    background:#1d4ed8;
+}
+
+.btn-outline-custom{
+    border:2px solid #38bdf8;
+    color:#38bdf8;
+    background:transparent;
+    padding:12px 30px;
+    border-radius:10px;
+    margin-left:10px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.btn-outline-custom:hover{
+    background:#38bdf8;
+    color:#fff;
+}
+
+.hero img{
+    width:100%;
+    max-width:450px;
+}
+
+.stats{
+    display:flex;
+    gap:40px;
+    margin-top:40px;
+}
+
+.stats h2{
+    color:#38bdf8;
+    font-weight:700;
+}
+
+.stats p{
+    color:#cbd5e1;
+}
+
+/* SECTION TITLE */
+
+.section-title h2{
+    font-size:40px;
+    font-weight:700;
+    color:#0f172a;
+}
+
+.section-title p{
+    color:#64748b;
+}
+
+/* CATEGORIES */
+
+.categories-section{
+    padding:100px 0;
+}
+
+.category-card{
+    background:#fff;
+    padding:35px 20px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 5px 20px rgba(0,0,0,0.08);
+    transition:.3s;
+    height:100%;
+}
+
+.category-card:hover{
+    transform:translateY(-10px);
+    background:#eff6ff;
+}
+
+.category-card i{
+    font-size:50px;
+    color:#2563eb;
+    margin-bottom:15px;
+}
+
+.category-card h4{
+    font-weight:600;
+    text-decoration: none;
+}
+
+.category-card p{
+    color:#64748b;
+}
+
+/* VIDEO */
+
+.video-section{
+    padding:100px 0;
+    background:#fff;
+}
+
+.video-container{
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 5px 25px rgba(0,0,0,0.12);
+}
+
+/* FOOTER */
+
+.footer{
+    background:#0f172a;
+    color:#fff;
+    padding:70px 0 20px;
+}
+
+.footer p{
+    color:#cbd5e1;
+}
+
+.footer-menu{
+    list-style:none;
+    padding:0;
+}
+
+.footer-menu li{
+    margin-bottom:10px;
+}
+
+.footer-menu a{
+    color:#cbd5e1;
+    text-decoration:none;
+}
+
+.footer-menu a:hover{
+    color:#38bdf8;
+}
+
+.social-icons a{
+    color:#fff;
+    margin-right:15px;
+    font-size:22px;
+}
+
+.social-icons a:hover{
+    color:#38bdf8;
+}
+
+.footer hr{
+    border-color:#334155;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+.hero{
+    text-align:center;
+}
+
+.hero h1{
+    font-size:40px;
+}
+
+.stats{
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+.hero img{
+    margin-top:40px;
+}
+
+.btn-outline-custom{
+    margin-left:0;
+    margin-top:10px;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-expand-lg fixed-top">
+<div class="container">
+
+<a class="navbar-brand" href="#">CELLINFO.com</a>
+
+<button class="navbar-toggler bg-light" type="button"
+data-bs-toggle="collapse"
+data-bs-target="#navbar">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="navbar">
+
+<ul class="navbar-nav ms-auto align-items-lg-center">
+
+<li class="nav-item">
+<a class="nav-link" href="#">Home</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="#categories">Categories</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="#video">Videos</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="#">Compare</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="#">Contact</a>
+</li>
+
+<li class="nav-item">
+<a href="#" class="icon-btn">
+<i class="bi bi-search"></i>
+</a>
+</li>
+
+<li class="nav-item">
+<a href="#" class="icon-btn">
+<i class="bi bi-person-fill"></i>
+</a>
+</li>
+
+</ul>
+
+</div>
+</div>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="container">
+
+<div class="row align-items-center">
+
+<div class="col-lg-6">
+
+<h1>
+Explore The Best
+<span>Smartphones</span>
+</h1>
+
+<p>
+Discover latest smartphones, compare features,
+check specifications and choose the perfect mobile
+device for your needs.
+</p>
+
+<button class="btn btn-main">
+Explore Categories
+</button>
+
+<button class="btn btn-outline-custom">
+Compare Phones
+</button>
+
+<div class="stats">
+
+<div>
+<h2>500+</h2>
+<p>Mobiles</p>
+</div>
+
+<div>
+<h2>50+</h2>
+<p>Brands</p>
+</div>
+
+<div>
+<h2>24/7</h2>
+<p>Support</p>
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-6 text-center">
+<img src="images/img.png" alt="Phone">
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CATEGORIES -->
+
+<section class="categories-section" id="categories">
+
+<div class="container">
+
+<div class="section-title text-center mb-5">
+
+<h2>Browse Categories</h2>
+
+<p>
+Choose smartphones according to your requirements.
+</p>
+
+</div>
+
+<div class="row g-4">
+
+<div class="col-md-3 col-sm-6">
+<div class="category-card">
+<i class="bi bi-phone"></i>
+<a href="./samsung.html"><h4 class="text-black" style="text-decoration: underline ;">Samsung</h4></a>
+<p>Galaxy Series</p>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="category-card">
+<i class="bi bi-apple"></i>
+<a href="./apple.html"><h4 class="text-black" style="text-decoration: underline ;">Apple</h4></a>
+<p>Latest iPhones</p>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="category-card">
+<i class="bi bi-camera"></i>
+<a href="./nokia.html"><h4 class="text-black" style="text-decoration: underline ;">Nokia Phones</h4></a>
+<p>Photography Devices</p>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="category-card">
+<i class="bi bi-cpu"></i>
+<a href="./gamming-phone.html"><h4 class="text-black" style="text-decoration: underline ;">Gaming Phones</h4></a>
+<p>High Performance</p>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="category-card">
+<i class="bi bi-lightning-charge"></i>
+<a href="./fast-harging.html"><h4 class="text-black" style="text-decoration: underline ;">Fast Charging</h4></a>
+<p>Quick Charge Phones</p>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="category-card">
+<i class="bi bi-currency-dollar"></i>
+<h4>Budget Phones</h4>
+<p>Affordable Mobiles</p>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="category-card">
+<i class="bi bi-stars"></i>
+<h4>Flagships</h4>
+<p>Premium Devices</p>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="category-card">
+<i class="bi bi-phone-fill"></i>
+<h4>Xiaomi</h4>
+<p>Redmi & Mi Series</p>
+</div>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- VIDEO -->
+
+<section class="video-section" id="video">
+
+<div class="container">
+
+<div class="section-title text-center mb-5">
+<h2>Latest Mobile Showcase</h2>
+</div>
+
+<div class="video-container">
+
+<video width="100%" autoplay muted loop controls>
+<source src="videos/watermarked_preview.mp4" type="video/mp4">
+</video>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+<div class="container">
+
+<div class="row">
+
+<div class="col-lg-4 mb-4">
+
+<h3>CELLINFO.com</h3>
+
+<p>
+Pakistan's trusted smartphone information platform.
+Explore, compare and choose better smartphones.
+</p>
+
+</div>
+
+<div class="col-lg-2 col-md-4 mb-4">
+
+<h5>Quick Links</h5>
+
+<ul class="footer-menu">
+<li><a href="#">Home</a></li>
+<li><a href="#categories">Categories</a></li>
+<li><a href="#video">Videos</a></li>
+<li><a href="#">Compare</a></li>
+</ul>
+
+</div>
+
+<div class="col-lg-3 col-md-4 mb-4">
+
+<h5>Top Brands</h5>
+
+<ul class="footer-menu">
+<li><a href="#">Samsung</a></li>
+<li><a href="#">Apple</a></li>
+<li><a href="#">Xiaomi</a></li>
+<li><a href="#">Vivo</a></li>
+</ul>
+
+</div>
+
+<div class="col-lg-3 col-md-4 mb-4">
+
+<h5>Follow Us</h5>
+
+<div class="social-icons">
+<a href="#"><i class="bi bi-facebook"></i></a>
+<a href="#"><i class="bi bi-instagram"></i></a>
+<a href="#"><i class="bi bi-twitter-x"></i></a>
+<a href="#"><i class="bi bi-youtube"></i></a>
+</div>
+
+<p class="mt-3">
+support@cellinfo.com
+</p>
+
+</div>
+
+</div>
+
+<hr>
+
+<div class="text-center">
+© 2026 CELLINFO.com | All Rights Reserved.
+</div>
+
+</div>
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
